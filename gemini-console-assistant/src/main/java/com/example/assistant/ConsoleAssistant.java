@@ -16,7 +16,7 @@ import java.util.Scanner;
 
 public class ConsoleAssistant {
 
-    private static final String MODEL = "gemini-3.5-flash-lite";
+    private static final String MODEL = "gemini-3.1-flash-lite";
     private static final int MAX_TOOL_ROUNDS = 10;
 
     private static final String SYSTEM_PROMPT = """
@@ -81,6 +81,7 @@ public class ConsoleAssistant {
                 .build();
 
         for (int round = 1; round <= MAX_TOOL_ROUNDS; round++) {
+            System.out.println("  [history size: " + history.size() + "]");
 
             GenerateContentResponse response = client.models.generateContent(MODEL, history, config);
 
